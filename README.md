@@ -15,9 +15,9 @@
 
 ## 미리보기
 
-![예약 리마인드 콘솔 데모](docs/preview.png)
+![예약 리마인드 콘솔 데모](docs/preview.jpg)
 
-**대시보드:** https://eunbino.github.io/booking-reminder-automation/
+**대시보드:** https://eunbino.github.io/booking-reminder-automation/  ·  **저장소:** https://github.com/eunbino/booking-reminder-automation
 
 ---
 
