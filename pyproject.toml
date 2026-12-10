@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "booking-reminder-automation"
+version = "1.0.0"
+description = "소상공인 예약 확인·노쇼 리마인드·리뷰 요청 자동화 (Python 표준 라이브러리, 데모)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "서은빈 (eunbino)" }]
+keywords = ["booking", "reminder", "no-show", "sms", "automation", "small-business"]
+dependencies = []
+
+[project.scripts]
+booking-reminder = "booking_reminder.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+include = ["booking_reminder*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]

@@ -1,0 +1,1269 @@
+{
+  "generated_at": "2026-12-10T20:06",
+  "place_name": "살롱 봄",
+  "window": {
+    "start": "2026-12-09T00:00",
+    "end": "2026-12-19T00:00"
+  },
+  "summary": {
+    "bookings": 31,
+    "messages_in_window": 45,
+    "kind_counts": {
+      "confirm_request": 5,
+      "day_before": 17,
+      "same_day": 17,
+      "no_show_followup": 2,
+      "review_request": 5
+    },
+    "high_risk": 2,
+    "row_errors": 0
+  },
+  "bookings": [
+    {
+      "booking_id": "B-1001",
+      "customer_name": "김서연",
+      "phone": "010-23**-6789",
+      "service": "커트",
+      "start_at": "2026-12-08 11:00",
+      "party": 1,
+      "status": "completed",
+      "source": "naver",
+      "notes": "앞머리만 정리",
+      "prior_no_shows": 0,
+      "prior_visits": 5,
+      "risk_score": 0,
+      "status_label": "완료"
+    },
+    {
+      "booking_id": "B-1002",
+      "customer_name": "이준호",
+      "phone": "010-34**-7890",
+      "service": "펌",
+      "start_at": "2026-12-08 15:30",
+      "party": 1,
+      "status": "no_show",
+      "source": "kakao",
+      "notes": "연락 두절",
+      "prior_no_shows": 1,
+      "prior_visits": 2,
+      "risk_score": 25,
+      "status_label": "노쇼"
+    },
+    {
+      "booking_id": "B-1003",
+      "customer_name": "박지우",
+      "phone": "010-45**-8901",
+      "service": "염색",
+      "start_at": "2026-12-08 18:00",
+      "party": 1,
+      "status": "completed",
+      "source": "phone",
+      "notes": "",
+      "prior_no_shows": 0,
+      "prior_visits": 8,
+      "risk_score": 0,
+      "status_label": "완료"
+    },
+    {
+      "booking_id": "B-1004",
+      "customer_name": "최민아",
+      "phone": "010-56**-9012",
+      "service": "클리닉",
+      "start_at": "2026-12-09 10:00",
+      "party": 1,
+      "status": "completed",
+      "source": "naver",
+      "notes": "두피 민감",
+      "prior_no_shows": 0,
+      "prior_visits": 3,
+      "risk_score": 0,
+      "status_label": "완료"
+    },
+    {
+      "booking_id": "B-1005",
+      "customer_name": "정하늘",
+      "phone": "010-67**-0123",
+      "service": "커트",
+      "start_at": "2026-12-09 13:00",
+      "party": 2,
+      "status": "cancelled",
+      "source": "instagram",
+      "notes": "일정 변경",
+      "prior_no_shows": 0,
+      "prior_visits": 1,
+      "risk_score": 0,
+      "status_label": "취소"
+    },
+    {
+      "booking_id": "B-1006",
+      "customer_name": "윤도현",
+      "phone": "010-78**-1234",
+      "service": "염색+커트",
+      "start_at": "2026-12-09 14:00",
+      "party": 1,
+      "status": "completed",
+      "source": "walkin",
+      "notes": "웨딩 촬영 전",
+      "prior_no_shows": 0,
+      "prior_visits": 1,
+      "risk_score": 0,
+      "status_label": "완료"
+    },
+    {
+      "booking_id": "B-1007",
+      "customer_name": "한소민",
+      "phone": "010-89**-2345",
+      "service": "클리닉",
+      "start_at": "2026-12-09 17:00",
+      "party": 1,
+      "status": "no_show",
+      "source": "kakao",
+      "notes": "",
+      "prior_no_shows": 2,
+      "prior_visits": 4,
+      "risk_score": 50,
+      "status_label": "노쇼"
+    },
+    {
+      "booking_id": "B-1010",
+      "customer_name": "문가영",
+      "phone": "010-12**-5678",
+      "service": "염색",
+      "start_at": "2026-12-10 11:00",
+      "party": 1,
+      "status": "completed",
+      "source": "instagram",
+      "notes": "밝은 갈색",
+      "prior_no_shows": 0,
+      "prior_visits": 2,
+      "risk_score": 0,
+      "status_label": "완료"
+    },
+    {
+      "booking_id": "B-1011",
+      "customer_name": "서지호",
+      "phone": "010-23**-9876",
+      "service": "커트",
+      "start_at": "2026-12-10 16:00",
+      "party": 1,
+      "status": "pending",
+      "source": "naver",
+      "notes": "시간 조정 가능",
+      "prior_no_shows": 0,
+      "prior_visits": 1,
+      "risk_score": 20,
+      "status_label": "미확정"
+    },
+    {
+      "booking_id": "B-1008",
+      "customer_name": "오세훈",
+      "phone": "010-90**-3456",
+      "service": "펌",
+      "start_at": "2026-12-10 19:00",
+      "party": 1,
+      "status": "confirmed",
+      "source": "naver",
+      "notes": "남성 펌",
+      "prior_no_shows": 0,
+      "prior_visits": 2,
+      "risk_score": 0,
+      "status_label": "확정"
+    },
+    {
+      "booking_id": "B-1009",
+      "customer_name": "배수지",
+      "phone": "010-01**-4567",
+      "service": "커트",
+      "start_at": "2026-12-10 20:30",
+      "party": 1,
+      "status": "confirmed",
+      "source": "phone",
+      "notes": "",
+      "prior_no_shows": 0,
+      "prior_visits": 6,
+      "risk_score": 0,
+      "status_label": "확정"
+    },
+    {
+      "booking_id": "B-1012",
+      "customer_name": "강예린",
+      "phone": "010-34**-8765",
+      "service": "커트+클리닉",
+      "start_at": "2026-12-11 10:00",
+      "party": 1,
+      "status": "confirmed",
+      "source": "phone",
+      "notes": "손상 모발",
+      "prior_no_shows": 0,
+      "prior_visits": 4,
+      "risk_score": 0,
+      "status_label": "확정"
+    },
+    {
+      "booking_id": "B-1013",
+      "customer_name": "임하람",
+      "phone": "010-45**-7654",
+      "service": "펌",
+      "start_at": "2026-12-11 13:00",
+      "party": 1,
+      "status": "confirmed",
+      "source": "naver",
+      "notes": "",
+      "prior_no_shows": 0,
+      "prior_visits": 1,
+      "risk_score": 0,
+      "status_label": "확정"
+    },
+    {
+      "booking_id": "B-1014",
+      "customer_name": "노윤서",
+      "phone": "010-56**-6543",
+      "service": "염색",
+      "start_at": "2026-12-11 16:30",
+      "party": 1,
+      "status": "pending",
+      "source": "kakao",
+      "notes": "상담 후 결정",
+      "prior_no_shows": 0,
+      "prior_visits": 1,
+      "risk_score": 20,
+      "status_label": "미확정"
+    },
+    {
+      "booking_id": "B-1015",
+      "customer_name": "신유진",
+      "phone": "010-67**-5432",
+      "service": "업스타일",
+      "start_at": "2026-12-11 19:00",
+      "party": 2,
+      "status": "confirmed",
+      "source": "instagram",
+      "notes": "행사 참석",
+      "prior_no_shows": 0,
+      "prior_visits": 2,
+      "risk_score": 0,
+      "status_label": "확정"
+    },
+    {
+      "booking_id": "B-1016",
+      "customer_name": "권민서",
+      "phone": "010-78**-4321",
+      "service": "커트",
+      "start_at": "2026-12-12 10:00",
+      "party": 1,
+      "status": "confirmed",
+      "source": "walkin",
+      "notes": "",
+      "prior_no_shows": 0,
+      "prior_visits": 3,
+      "risk_score": 0,
+      "status_label": "확정"
+    },
+    {
+      "booking_id": "B-1017",
+      "customer_name": "황보라",
+      "phone": "010-89**-3210",
+      "service": "펌",
+      "start_at": "2026-12-12 11:30",
+      "party": 1,
+      "status": "confirmed",
+      "source": "naver",
+      "notes": "",
+      "prior_no_shows": 1,
+      "prior_visits": 6,
+      "risk_score": 25,
+      "status_label": "확정"
+    },
+    {
+      "booking_id": "B-1018",
+      "customer_name": "조은",
+      "phone": "010-90**-2109",
+      "service": "염색",
+      "start_at": "2026-12-12 14:00",
+      "party": 1,
+      "status": "pending",
+      "source": "kakao",
+      "notes": "",
+      "prior_no_shows": 0,
+      "prior_visits": 1,
+      "risk_score": 20,
+      "status_label": "미확정"
+    },
+    {
+      "booking_id": "B-1019",
+      "customer_name": "김하윤",
+      "phone": "010-01**-1098",
+      "service": "커트",
+      "start_at": "2026-12-12 15:00",
+      "party": 1,
+      "status": "cancelled",
+      "source": "phone",
+      "notes": "갑작스러운 일정",
+      "prior_no_shows": 0,
+      "prior_visits": 2,
+      "risk_score": 0,
+      "status_label": "취소"
+    },
+    {
+      "booking_id": "B-1020",
+      "customer_name": "이서준",
+      "phone": "010-12**-0987",
+      "service": "커트",
+      "start_at": "2026-12-13 12:00",
+      "party": 1,
+      "status": "confirmed",
+      "source": "instagram",
+      "notes": "첫 방문입니다",
+      "prior_no_shows": 0,
+      "prior_visits": 0,
+      "risk_score": 15,
+      "status_label": "확정"
+    },
+    {
+      "booking_id": "B-1021",
+      "customer_name": "박소연",
+      "phone": "010-23**-9087",
+      "service": "클리닉",
+      "start_at": "2026-12-13 15:30",
+      "party": 1,
+      "status": "confirmed",
+      "source": "naver",
+      "notes": "예약금 없음",
+      "prior_no_shows": 2,
+      "prior_visits": 3,
+      "risk_score": 55,
+      "status_label": "확정"
+    },
+    {
+      "booking_id": "B-1022",
+      "customer_name": "정다은",
+      "phone": "010-34**-8076",
+      "service": "펌",
+      "start_at": "2026-12-15 11:00",
+      "party": 1,
+      "status": "confirmed",
+      "source": "phone",
+      "notes": "가르마 펌",
+      "prior_no_shows": 0,
+      "prior_visits": 5,
+      "risk_score": 5,
+      "status_label": "확정"
+    },
+    {
+      "booking_id": "B-1024",
+      "customer_name": "유나",
+      "phone": "010-56**-6054",
+      "service": "염색+커트",
+      "start_at": "2026-12-15 14:30",
+      "party": 2,
+      "status": "pending",
+      "source": "kakao",
+      "notes": "친구와 함께",
+      "prior_no_shows": 0,
+      "prior_visits": 0,
+      "risk_score": 35,
+      "status_label": "미확정"
+    },
+    {
+      "booking_id": "B-1023",
+      "customer_name": "강태오",
+      "phone": "010-45**-7065",
+      "service": "커트",
+      "start_at": "2026-12-15 18:00",
+      "party": 1,
+      "status": "confirmed",
+      "source": "naver",
+      "notes": "",
+      "prior_no_shows": 0,
+      "prior_visits": 1,
+      "risk_score": 5,
+      "status_label": "확정"
+    },
+    {
+      "booking_id": "B-1025",
+      "customer_name": "문채원",
+      "phone": "010-67**-5043",
+      "service": "커트",
+      "start_at": "2026-12-16 10:30",
+      "party": 1,
+      "status": "confirmed",
+      "source": "phone",
+      "notes": "",
+      "prior_no_shows": 0,
+      "prior_visits": 3,
+      "risk_score": 5,
+      "status_label": "확정"
+    },
+    {
+      "booking_id": "B-1026",
+      "customer_name": "백지헌",
+      "phone": "010-78**-4032",
+      "service": "펌",
+      "start_at": "2026-12-16 16:00",
+      "party": 1,
+      "status": "confirmed",
+      "source": "naver",
+      "notes": "재방문 희망",
+      "prior_no_shows": 3,
+      "prior_visits": 2,
+      "risk_score": 55,
+      "status_label": "확정"
+    },
+    {
+      "booking_id": "B-1027",
+      "customer_name": "송지아",
+      "phone": "010-89**-3021",
+      "service": "클리닉",
+      "start_at": "2026-12-16 19:00",
+      "party": 1,
+      "status": "confirmed",
+      "source": "instagram",
+      "notes": "",
+      "prior_no_shows": 0,
+      "prior_visits": 1,
+      "risk_score": 5,
+      "status_label": "확정"
+    },
+    {
+      "booking_id": "B-1028",
+      "customer_name": "이도현",
+      "phone": "010-90**-2010",
+      "service": "커트",
+      "start_at": "2026-12-17 11:00",
+      "party": 1,
+      "status": "confirmed",
+      "source": "walkin",
+      "notes": "",
+      "prior_no_shows": 0,
+      "prior_visits": 7,
+      "risk_score": 10,
+      "status_label": "확정"
+    },
+    {
+      "booking_id": "B-1029",
+      "customer_name": "최유리",
+      "phone": "010-01**-1009",
+      "service": "업스타일",
+      "start_at": "2026-12-17 15:00",
+      "party": 1,
+      "status": "pending",
+      "source": "kakao",
+      "notes": "촬영 일정",
+      "prior_no_shows": 0,
+      "prior_visits": 1,
+      "risk_score": 30,
+      "status_label": "미확정"
+    },
+    {
+      "booking_id": "B-1030",
+      "customer_name": "김민주",
+      "phone": "010-12**-0098",
+      "service": "염색",
+      "start_at": "2026-12-18 13:00",
+      "party": 1,
+      "status": "confirmed",
+      "source": "naver",
+      "notes": "탈색 이력 있음",
+      "prior_no_shows": 0,
+      "prior_visits": 2,
+      "risk_score": 10,
+      "status_label": "확정"
+    },
+    {
+      "booking_id": "B-1031",
+      "customer_name": "한지민",
+      "phone": "010-23**-9987",
+      "service": "커트",
+      "start_at": "2026-12-18 17:00",
+      "party": 1,
+      "status": "confirmed",
+      "source": "phone",
+      "notes": "",
+      "prior_no_shows": 0,
+      "prior_visits": 4,
+      "risk_score": 10,
+      "status_label": "확정"
+    }
+  ],
+  "messages": [
+    {
+      "key": "B-1001:review_request",
+      "kind": "review_request",
+      "kind_label": "리뷰 요청",
+      "booking_id": "B-1001",
+      "customer_name": "김서연",
+      "to": "010-23**-6789",
+      "body": "김서연님, 어제 커트 이용 감사했습니다. 짧은 후기 남겨 주시면 큰 힘이 됩니다: https://example.com/review - 살롱 봄",
+      "due_at": "2026-12-09T11:00",
+      "sms_type": "LMS",
+      "risk_score": 0,
+      "risk_reasons": [
+        "특이 이력 없음"
+      ],
+      "service": "커트",
+      "status": "completed"
+    },
+    {
+      "key": "B-1003:review_request",
+      "kind": "review_request",
+      "kind_label": "리뷰 요청",
+      "booking_id": "B-1003",
+      "customer_name": "박지우",
+      "to": "010-45**-8901",
+      "body": "박지우님, 어제 염색 이용 감사했습니다. 짧은 후기 남겨 주시면 큰 힘이 됩니다: https://example.com/review - 살롱 봄",
+      "due_at": "2026-12-09T11:00",
+      "sms_type": "LMS",
+      "risk_score": 5,
+      "risk_reasons": [
+        "예약일까지 4일 (+5)"
+      ],
+      "service": "염색",
+      "status": "completed"
+    },
+    {
+      "key": "B-1008:day_before",
+      "kind": "day_before",
+      "kind_label": "전날 리마인드",
+      "booking_id": "B-1008",
+      "customer_name": "오세훈",
+      "to": "010-90**-3456",
+      "body": "오세훈님, 내일 12월 10일 (목) 19:00에 펌 예약이 있습니다. 방문이 어려우시면 오늘 안에 연락 주세요. - 살롱 봄",
+      "due_at": "2026-12-09T18:00",
+      "sms_type": "LMS",
+      "risk_score": 0,
+      "risk_reasons": [
+        "특이 이력 없음"
+      ],
+      "service": "펌",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1009:day_before",
+      "kind": "day_before",
+      "kind_label": "전날 리마인드",
+      "booking_id": "B-1009",
+      "customer_name": "배수지",
+      "to": "010-01**-4567",
+      "body": "배수지님, 내일 12월 10일 (목) 20:30에 커트 예약이 있습니다. 방문이 어려우시면 오늘 안에 연락 주세요. - 살롱 봄",
+      "due_at": "2026-12-09T18:00",
+      "sms_type": "LMS",
+      "risk_score": 0,
+      "risk_reasons": [
+        "특이 이력 없음"
+      ],
+      "service": "커트",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1007:no_show_followup",
+      "kind": "no_show_followup",
+      "kind_label": "노쇼 안내",
+      "booking_id": "B-1007",
+      "customer_name": "한소민",
+      "to": "010-89**-2345",
+      "body": "한소민님, 오늘 17:00 예약에 참석하지 못하신 것 같아 연락드립니다. 다음 방문을 원하시면 편하게 답장 주세요. - 살롱 봄",
+      "due_at": "2026-12-10T09:00",
+      "sms_type": "LMS",
+      "risk_score": 55,
+      "risk_reasons": [
+        "과거 노쇼 2회 (+50)",
+        "예약일까지 3일 (+5)"
+      ],
+      "service": "클리닉",
+      "status": "no_show"
+    },
+    {
+      "key": "B-1011:confirm_request",
+      "kind": "confirm_request",
+      "kind_label": "예약 확정 안내",
+      "booking_id": "B-1011",
+      "customer_name": "서지호",
+      "to": "010-23**-9876",
+      "body": "서지호님, 12월 10일 (목) 16:00 커트 예약 신청이 접수되었습니다. 확정을 위해 이 문자에 회신 부탁드립니다. - 살롱 봄",
+      "due_at": "2026-12-10T09:00",
+      "sms_type": "LMS",
+      "risk_score": 20,
+      "risk_reasons": [
+        "예약 미확정 (+15)",
+        "온라인 채널 미확정 (+5)"
+      ],
+      "service": "커트",
+      "status": "pending"
+    },
+    {
+      "key": "B-1004:review_request",
+      "kind": "review_request",
+      "kind_label": "리뷰 요청",
+      "booking_id": "B-1004",
+      "customer_name": "최민아",
+      "to": "010-56**-9012",
+      "body": "최민아님, 어제 클리닉 이용 감사했습니다. 짧은 후기 남겨 주시면 큰 힘이 됩니다: https://example.com/review - 살롱 봄",
+      "due_at": "2026-12-10T11:00",
+      "sms_type": "LMS",
+      "risk_score": 0,
+      "risk_reasons": [
+        "특이 이력 없음"
+      ],
+      "service": "클리닉",
+      "status": "completed"
+    },
+    {
+      "key": "B-1006:review_request",
+      "kind": "review_request",
+      "kind_label": "리뷰 요청",
+      "booking_id": "B-1006",
+      "customer_name": "윤도현",
+      "to": "010-78**-1234",
+      "body": "윤도현님, 어제 염색+커트 이용 감사했습니다. 짧은 후기 남겨 주시면 큰 힘이 됩니다: https://example.com/review - 살롱 봄",
+      "due_at": "2026-12-10T11:00",
+      "sms_type": "LMS",
+      "risk_score": 0,
+      "risk_reasons": [
+        "특이 이력 없음"
+      ],
+      "service": "염색+커트",
+      "status": "completed"
+    },
+    {
+      "key": "B-1008:same_day",
+      "kind": "same_day",
+      "kind_label": "당일 리마인드",
+      "booking_id": "B-1008",
+      "customer_name": "오세훈",
+      "to": "010-90**-3456",
+      "body": "오세훈님, 오늘 19:00 펌 예약 안내드립니다. 10분 전까지 도착 부탁드립니다. - 살롱 봄",
+      "due_at": "2026-12-10T17:00",
+      "sms_type": "SMS",
+      "risk_score": 0,
+      "risk_reasons": [
+        "특이 이력 없음"
+      ],
+      "service": "펌",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1012:day_before",
+      "kind": "day_before",
+      "kind_label": "전날 리마인드",
+      "booking_id": "B-1012",
+      "customer_name": "강예린",
+      "to": "010-34**-8765",
+      "body": "강예린님, 내일 12월 11일 (금) 10:00에 커트+클리닉 예약이 있습니다. 방문이 어려우시면 오늘 안에 연락 주세요. - 살롱 봄",
+      "due_at": "2026-12-10T18:00",
+      "sms_type": "LMS",
+      "risk_score": 0,
+      "risk_reasons": [
+        "특이 이력 없음"
+      ],
+      "service": "커트+클리닉",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1013:day_before",
+      "kind": "day_before",
+      "kind_label": "전날 리마인드",
+      "booking_id": "B-1013",
+      "customer_name": "임하람",
+      "to": "010-45**-7654",
+      "body": "임하람님, 내일 12월 11일 (금) 13:00에 펌 예약이 있습니다. 방문이 어려우시면 오늘 안에 연락 주세요. - 살롱 봄",
+      "due_at": "2026-12-10T18:00",
+      "sms_type": "LMS",
+      "risk_score": 15,
+      "risk_reasons": [
+        "예약일까지 20일 (+15)"
+      ],
+      "service": "펌",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1015:day_before",
+      "kind": "day_before",
+      "kind_label": "전날 리마인드",
+      "booking_id": "B-1015",
+      "customer_name": "신유진",
+      "to": "010-67**-5432",
+      "body": "신유진님, 내일 12월 11일 (금) 19:00에 업스타일 예약이 있습니다. 방문이 어려우시면 오늘 안에 연락 주세요. - 살롱 봄",
+      "due_at": "2026-12-10T18:00",
+      "sms_type": "LMS",
+      "risk_score": 0,
+      "risk_reasons": [
+        "특이 이력 없음"
+      ],
+      "service": "업스타일",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1009:same_day",
+      "kind": "same_day",
+      "kind_label": "당일 리마인드",
+      "booking_id": "B-1009",
+      "customer_name": "배수지",
+      "to": "010-01**-4567",
+      "body": "배수지님, 오늘 20:30 커트 예약 안내드립니다. 10분 전까지 도착 부탁드립니다. - 살롱 봄",
+      "due_at": "2026-12-10T18:30",
+      "sms_type": "SMS",
+      "risk_score": 0,
+      "risk_reasons": [
+        "특이 이력 없음"
+      ],
+      "service": "커트",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1012:same_day",
+      "kind": "same_day",
+      "kind_label": "당일 리마인드",
+      "booking_id": "B-1012",
+      "customer_name": "강예린",
+      "to": "010-34**-8765",
+      "body": "강예린님, 오늘 10:00 커트+클리닉 예약 안내드립니다. 10분 전까지 도착 부탁드립니다. - 살롱 봄",
+      "due_at": "2026-12-11T09:00",
+      "sms_type": "LMS",
+      "risk_score": 0,
+      "risk_reasons": [
+        "특이 이력 없음"
+      ],
+      "service": "커트+클리닉",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1014:confirm_request",
+      "kind": "confirm_request",
+      "kind_label": "예약 확정 안내",
+      "booking_id": "B-1014",
+      "customer_name": "노윤서",
+      "to": "010-56**-6543",
+      "body": "노윤서님, 12월 11일 (금) 16:30 염색 예약 신청이 접수되었습니다. 확정을 위해 이 문자에 회신 부탁드립니다. - 살롱 봄",
+      "due_at": "2026-12-11T09:00",
+      "sms_type": "LMS",
+      "risk_score": 20,
+      "risk_reasons": [
+        "예약 미확정 (+15)",
+        "온라인 채널 미확정 (+5)"
+      ],
+      "service": "염색",
+      "status": "pending"
+    },
+    {
+      "key": "B-1010:review_request",
+      "kind": "review_request",
+      "kind_label": "리뷰 요청",
+      "booking_id": "B-1010",
+      "customer_name": "문가영",
+      "to": "010-12**-5678",
+      "body": "문가영님, 어제 염색 이용 감사했습니다. 짧은 후기 남겨 주시면 큰 힘이 됩니다: https://example.com/review - 살롱 봄",
+      "due_at": "2026-12-11T11:00",
+      "sms_type": "LMS",
+      "risk_score": 0,
+      "risk_reasons": [
+        "특이 이력 없음"
+      ],
+      "service": "염색",
+      "status": "completed"
+    },
+    {
+      "key": "B-1013:same_day",
+      "kind": "same_day",
+      "kind_label": "당일 리마인드",
+      "booking_id": "B-1013",
+      "customer_name": "임하람",
+      "to": "010-45**-7654",
+      "body": "임하람님, 오늘 13:00 펌 예약 안내드립니다. 10분 전까지 도착 부탁드립니다. - 살롱 봄",
+      "due_at": "2026-12-11T11:00",
+      "sms_type": "SMS",
+      "risk_score": 15,
+      "risk_reasons": [
+        "예약일까지 20일 (+15)"
+      ],
+      "service": "펌",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1015:same_day",
+      "kind": "same_day",
+      "kind_label": "당일 리마인드",
+      "booking_id": "B-1015",
+      "customer_name": "신유진",
+      "to": "010-67**-5432",
+      "body": "신유진님, 오늘 19:00 업스타일 예약 안내드립니다. 10분 전까지 도착 부탁드립니다. - 살롱 봄",
+      "due_at": "2026-12-11T17:00",
+      "sms_type": "SMS",
+      "risk_score": 0,
+      "risk_reasons": [
+        "특이 이력 없음"
+      ],
+      "service": "업스타일",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1016:day_before",
+      "kind": "day_before",
+      "kind_label": "전날 리마인드",
+      "booking_id": "B-1016",
+      "customer_name": "권민서",
+      "to": "010-78**-4321",
+      "body": "권민서님, 내일 12월 12일 (토) 10:00에 커트 예약이 있습니다. 방문이 어려우시면 오늘 안에 연락 주세요. - 살롱 봄",
+      "due_at": "2026-12-11T18:00",
+      "sms_type": "LMS",
+      "risk_score": 0,
+      "risk_reasons": [
+        "특이 이력 없음"
+      ],
+      "service": "커트",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1017:day_before",
+      "kind": "day_before",
+      "kind_label": "전날 리마인드",
+      "booking_id": "B-1017",
+      "customer_name": "황보라",
+      "to": "010-89**-3210",
+      "body": "황보라님, 내일 12월 12일 (토) 11:30에 펌 예약이 있습니다. 방문이 어려우시면 오늘 안에 연락 주세요. - 살롱 봄",
+      "due_at": "2026-12-11T18:00",
+      "sms_type": "LMS",
+      "risk_score": 35,
+      "risk_reasons": [
+        "과거 노쇼 1회 (+25)",
+        "예약일까지 10일 (+10)"
+      ],
+      "service": "펌",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1016:same_day",
+      "kind": "same_day",
+      "kind_label": "당일 리마인드",
+      "booking_id": "B-1016",
+      "customer_name": "권민서",
+      "to": "010-78**-4321",
+      "body": "권민서님, 오늘 10:00 커트 예약 안내드립니다. 10분 전까지 도착 부탁드립니다. - 살롱 봄",
+      "due_at": "2026-12-12T09:00",
+      "sms_type": "SMS",
+      "risk_score": 0,
+      "risk_reasons": [
+        "특이 이력 없음"
+      ],
+      "service": "커트",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1018:confirm_request",
+      "kind": "confirm_request",
+      "kind_label": "예약 확정 안내",
+      "booking_id": "B-1018",
+      "customer_name": "조은",
+      "to": "010-90**-2109",
+      "body": "조은님, 12월 12일 (토) 14:00 염색 예약 신청이 접수되었습니다. 확정을 위해 이 문자에 회신 부탁드립니다. - 살롱 봄",
+      "due_at": "2026-12-12T09:00",
+      "sms_type": "LMS",
+      "risk_score": 20,
+      "risk_reasons": [
+        "예약 미확정 (+15)",
+        "온라인 채널 미확정 (+5)"
+      ],
+      "service": "염색",
+      "status": "pending"
+    },
+    {
+      "key": "B-1017:same_day",
+      "kind": "same_day",
+      "kind_label": "당일 리마인드",
+      "booking_id": "B-1017",
+      "customer_name": "황보라",
+      "to": "010-89**-3210",
+      "body": "황보라님, 오늘 11:30 펌 예약 안내드립니다. 10분 전까지 도착 부탁드립니다. - 살롱 봄",
+      "due_at": "2026-12-12T09:30",
+      "sms_type": "SMS",
+      "risk_score": 35,
+      "risk_reasons": [
+        "과거 노쇼 1회 (+25)",
+        "예약일까지 10일 (+10)"
+      ],
+      "service": "펌",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1020:day_before",
+      "kind": "day_before",
+      "kind_label": "전날 리마인드",
+      "booking_id": "B-1020",
+      "customer_name": "이서준",
+      "to": "010-12**-0987",
+      "body": "이서준님, 내일 12월 13일 (일) 12:00에 커트 예약이 있습니다. 방문이 어려우시면 오늘 안에 연락 주세요. - 살롱 봄",
+      "due_at": "2026-12-12T18:00",
+      "sms_type": "LMS",
+      "risk_score": 10,
+      "risk_reasons": [
+        "첫 방문 (+10)"
+      ],
+      "service": "커트",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1021:day_before",
+      "kind": "day_before",
+      "kind_label": "전날 리마인드",
+      "booking_id": "B-1021",
+      "customer_name": "박소연",
+      "to": "010-23**-9087",
+      "body": "박소연님, 내일 12월 13일 (일) 15:30에 클리닉 예약이 있습니다. 방문이 어려우시면 오늘 안에 연락 주세요. - 살롱 봄",
+      "due_at": "2026-12-12T18:00",
+      "sms_type": "LMS",
+      "risk_score": 60,
+      "risk_reasons": [
+        "과거 노쇼 2회 (+50)",
+        "예약일까지 12일 (+10)"
+      ],
+      "service": "클리닉",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1024:confirm_request",
+      "kind": "confirm_request",
+      "kind_label": "예약 확정 안내",
+      "booking_id": "B-1024",
+      "customer_name": "유나",
+      "to": "010-56**-6054",
+      "body": "유나님, 12월 15일 (화) 14:30 염색+커트 예약 신청이 접수되었습니다. 확정을 위해 이 문자에 회신 부탁드립니다. - 살롱 봄",
+      "due_at": "2026-12-13T09:00",
+      "sms_type": "LMS",
+      "risk_score": 35,
+      "risk_reasons": [
+        "첫 방문 (+10)",
+        "예약 미확정 (+15)",
+        "예약일까지 3일 (+5)",
+        "온라인 채널 미확정 (+5)"
+      ],
+      "service": "염색+커트",
+      "status": "pending"
+    },
+    {
+      "key": "B-1020:same_day",
+      "kind": "same_day",
+      "kind_label": "당일 리마인드",
+      "booking_id": "B-1020",
+      "customer_name": "이서준",
+      "to": "010-12**-0987",
+      "body": "이서준님, 오늘 12:00 커트 예약 안내드립니다. 10분 전까지 도착 부탁드립니다. - 살롱 봄",
+      "due_at": "2026-12-13T10:00",
+      "sms_type": "SMS",
+      "risk_score": 10,
+      "risk_reasons": [
+        "첫 방문 (+10)"
+      ],
+      "service": "커트",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1021:same_day",
+      "kind": "same_day",
+      "kind_label": "당일 리마인드",
+      "booking_id": "B-1021",
+      "customer_name": "박소연",
+      "to": "010-23**-9087",
+      "body": "박소연님, 오늘 15:30 클리닉 예약 안내드립니다. 10분 전까지 도착 부탁드립니다. - 살롱 봄",
+      "due_at": "2026-12-13T13:30",
+      "sms_type": "SMS",
+      "risk_score": 60,
+      "risk_reasons": [
+        "과거 노쇼 2회 (+50)",
+        "예약일까지 12일 (+10)"
+      ],
+      "service": "클리닉",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1022:day_before",
+      "kind": "day_before",
+      "kind_label": "전날 리마인드",
+      "booking_id": "B-1022",
+      "customer_name": "정다은",
+      "to": "010-34**-8076",
+      "body": "정다은님, 내일 12월 15일 (화) 11:00에 펌 예약이 있습니다. 방문이 어려우시면 오늘 안에 연락 주세요. - 살롱 봄",
+      "due_at": "2026-12-14T18:00",
+      "sms_type": "LMS",
+      "risk_score": 5,
+      "risk_reasons": [
+        "예약일까지 5일 (+5)"
+      ],
+      "service": "펌",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1023:day_before",
+      "kind": "day_before",
+      "kind_label": "전날 리마인드",
+      "booking_id": "B-1023",
+      "customer_name": "강태오",
+      "to": "010-45**-7065",
+      "body": "강태오님, 내일 12월 15일 (화) 18:00에 커트 예약이 있습니다. 방문이 어려우시면 오늘 안에 연락 주세요. - 살롱 봄",
+      "due_at": "2026-12-14T18:00",
+      "sms_type": "LMS",
+      "risk_score": 10,
+      "risk_reasons": [
+        "예약일까지 13일 (+10)"
+      ],
+      "service": "커트",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1022:same_day",
+      "kind": "same_day",
+      "kind_label": "당일 리마인드",
+      "booking_id": "B-1022",
+      "customer_name": "정다은",
+      "to": "010-34**-8076",
+      "body": "정다은님, 오늘 11:00 펌 예약 안내드립니다. 10분 전까지 도착 부탁드립니다. - 살롱 봄",
+      "due_at": "2026-12-15T09:00",
+      "sms_type": "SMS",
+      "risk_score": 5,
+      "risk_reasons": [
+        "예약일까지 5일 (+5)"
+      ],
+      "service": "펌",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1023:same_day",
+      "kind": "same_day",
+      "kind_label": "당일 리마인드",
+      "booking_id": "B-1023",
+      "customer_name": "강태오",
+      "to": "010-45**-7065",
+      "body": "강태오님, 오늘 18:00 커트 예약 안내드립니다. 10분 전까지 도착 부탁드립니다. - 살롱 봄",
+      "due_at": "2026-12-15T16:00",
+      "sms_type": "SMS",
+      "risk_score": 10,
+      "risk_reasons": [
+        "예약일까지 13일 (+10)"
+      ],
+      "service": "커트",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1025:day_before",
+      "kind": "day_before",
+      "kind_label": "전날 리마인드",
+      "booking_id": "B-1025",
+      "customer_name": "문채원",
+      "to": "010-67**-5043",
+      "body": "문채원님, 내일 12월 16일 (수) 10:30에 커트 예약이 있습니다. 방문이 어려우시면 오늘 안에 연락 주세요. - 살롱 봄",
+      "due_at": "2026-12-15T18:00",
+      "sms_type": "LMS",
+      "risk_score": 5,
+      "risk_reasons": [
+        "예약일까지 3일 (+5)"
+      ],
+      "service": "커트",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1026:day_before",
+      "kind": "day_before",
+      "kind_label": "전날 리마인드",
+      "booking_id": "B-1026",
+      "customer_name": "백지헌",
+      "to": "010-78**-4032",
+      "body": "백지헌님, 내일 12월 16일 (수) 16:00에 펌 예약이 있습니다. 방문이 어려우시면 오늘 안에 연락 주세요. - 살롱 봄",
+      "due_at": "2026-12-15T18:00",
+      "sms_type": "LMS",
+      "risk_score": 60,
+      "risk_reasons": [
+        "과거 노쇼 3회 (+50)",
+        "예약일까지 11일 (+10)"
+      ],
+      "service": "펌",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1027:day_before",
+      "kind": "day_before",
+      "kind_label": "전날 리마인드",
+      "booking_id": "B-1027",
+      "customer_name": "송지아",
+      "to": "010-89**-3021",
+      "body": "송지아님, 내일 12월 16일 (수) 19:00에 클리닉 예약이 있습니다. 방문이 어려우시면 오늘 안에 연락 주세요. - 살롱 봄",
+      "due_at": "2026-12-15T18:00",
+      "sms_type": "LMS",
+      "risk_score": 5,
+      "risk_reasons": [
+        "예약일까지 5일 (+5)"
+      ],
+      "service": "클리닉",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1025:same_day",
+      "kind": "same_day",
+      "kind_label": "당일 리마인드",
+      "booking_id": "B-1025",
+      "customer_name": "문채원",
+      "to": "010-67**-5043",
+      "body": "문채원님, 오늘 10:30 커트 예약 안내드립니다. 10분 전까지 도착 부탁드립니다. - 살롱 봄",
+      "due_at": "2026-12-16T09:00",
+      "sms_type": "SMS",
+      "risk_score": 5,
+      "risk_reasons": [
+        "예약일까지 3일 (+5)"
+      ],
+      "service": "커트",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1026:same_day",
+      "kind": "same_day",
+      "kind_label": "당일 리마인드",
+      "booking_id": "B-1026",
+      "customer_name": "백지헌",
+      "to": "010-78**-4032",
+      "body": "백지헌님, 오늘 16:00 펌 예약 안내드립니다. 10분 전까지 도착 부탁드립니다. - 살롱 봄",
+      "due_at": "2026-12-16T14:00",
+      "sms_type": "SMS",
+      "risk_score": 60,
+      "risk_reasons": [
+        "과거 노쇼 3회 (+50)",
+        "예약일까지 11일 (+10)"
+      ],
+      "service": "펌",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1027:same_day",
+      "kind": "same_day",
+      "kind_label": "당일 리마인드",
+      "booking_id": "B-1027",
+      "customer_name": "송지아",
+      "to": "010-89**-3021",
+      "body": "송지아님, 오늘 19:00 클리닉 예약 안내드립니다. 10분 전까지 도착 부탁드립니다. - 살롱 봄",
+      "due_at": "2026-12-16T17:00",
+      "sms_type": "SMS",
+      "risk_score": 5,
+      "risk_reasons": [
+        "예약일까지 5일 (+5)"
+      ],
+      "service": "클리닉",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1028:day_before",
+      "kind": "day_before",
+      "kind_label": "전날 리마인드",
+      "booking_id": "B-1028",
+      "customer_name": "이도현",
+      "to": "010-90**-2010",
+      "body": "이도현님, 내일 12월 17일 (목) 11:00에 커트 예약이 있습니다. 방문이 어려우시면 오늘 안에 연락 주세요. - 살롱 봄",
+      "due_at": "2026-12-16T18:00",
+      "sms_type": "LMS",
+      "risk_score": 5,
+      "risk_reasons": [
+        "예약일까지 3일 (+5)"
+      ],
+      "service": "커트",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1028:same_day",
+      "kind": "same_day",
+      "kind_label": "당일 리마인드",
+      "booking_id": "B-1028",
+      "customer_name": "이도현",
+      "to": "010-90**-2010",
+      "body": "이도현님, 오늘 11:00 커트 예약 안내드립니다. 10분 전까지 도착 부탁드립니다. - 살롱 봄",
+      "due_at": "2026-12-17T09:00",
+      "sms_type": "SMS",
+      "risk_score": 5,
+      "risk_reasons": [
+        "예약일까지 3일 (+5)"
+      ],
+      "service": "커트",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1029:confirm_request",
+      "kind": "confirm_request",
+      "kind_label": "예약 확정 안내",
+      "booking_id": "B-1029",
+      "customer_name": "최유리",
+      "to": "010-01**-1009",
+      "body": "최유리님, 12월 17일 (목) 15:00 업스타일 예약 신청이 접수되었습니다. 확정을 위해 이 문자에 회신 부탁드립니다. - 살롱 봄",
+      "due_at": "2026-12-17T09:00",
+      "sms_type": "LMS",
+      "risk_score": 20,
+      "risk_reasons": [
+        "예약 미확정 (+15)",
+        "온라인 채널 미확정 (+5)"
+      ],
+      "service": "업스타일",
+      "status": "pending"
+    },
+    {
+      "key": "B-1030:day_before",
+      "kind": "day_before",
+      "kind_label": "전날 리마인드",
+      "booking_id": "B-1030",
+      "customer_name": "김민주",
+      "to": "010-12**-0098",
+      "body": "김민주님, 내일 12월 18일 (금) 13:00에 염색 예약이 있습니다. 방문이 어려우시면 오늘 안에 연락 주세요. - 살롱 봄",
+      "due_at": "2026-12-17T18:00",
+      "sms_type": "LMS",
+      "risk_score": 15,
+      "risk_reasons": [
+        "예약일까지 16일 (+15)"
+      ],
+      "service": "염색",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1031:day_before",
+      "kind": "day_before",
+      "kind_label": "전날 리마인드",
+      "booking_id": "B-1031",
+      "customer_name": "한지민",
+      "to": "010-23**-9987",
+      "body": "한지민님, 내일 12월 18일 (금) 17:00에 커트 예약이 있습니다. 방문이 어려우시면 오늘 안에 연락 주세요. - 살롱 봄",
+      "due_at": "2026-12-17T18:00",
+      "sms_type": "LMS",
+      "risk_score": 5,
+      "risk_reasons": [
+        "예약일까지 5일 (+5)"
+      ],
+      "service": "커트",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1030:same_day",
+      "kind": "same_day",
+      "kind_label": "당일 리마인드",
+      "booking_id": "B-1030",
+      "customer_name": "김민주",
+      "to": "010-12**-0098",
+      "body": "김민주님, 오늘 13:00 염색 예약 안내드립니다. 10분 전까지 도착 부탁드립니다. - 살롱 봄",
+      "due_at": "2026-12-18T11:00",
+      "sms_type": "SMS",
+      "risk_score": 15,
+      "risk_reasons": [
+        "예약일까지 16일 (+15)"
+      ],
+      "service": "염색",
+      "status": "confirmed"
+    },
+    {
+      "key": "B-1031:same_day",
+      "kind": "same_day",
+      "kind_label": "당일 리마인드",
+      "booking_id": "B-1031",
+      "customer_name": "한지민",
+      "to": "010-23**-9987",
+      "body": "한지민님, 오늘 17:00 커트 예약 안내드립니다. 10분 전까지 도착 부탁드립니다. - 살롱 봄",
+      "due_at": "2026-12-18T15:00",
+      "sms_type": "SMS",
+      "risk_score": 5,
+      "risk_reasons": [
+        "예약일까지 5일 (+5)"
+      ],
+      "service": "커트",
+      "status": "confirmed"
+    }
+  ]
+}
