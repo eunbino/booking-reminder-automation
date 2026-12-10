@@ -134,6 +134,9 @@
         lastDay = key;
       }
       var band = riskBand(message.risk_score);
+      var riskChip = message.risk_score >= 25
+        ? '<span class="risk risk--' + band.key + '">' + escapeHtml(band.label) + '</span>'
+        : '';
       html +=
         '<article class="message">' +
           '<div class="message__time">' + formatTime(due) + '</div>' +
@@ -142,7 +145,7 @@
               '<span class="kind kind--' + escapeHtml(message.kind) + '">' + escapeHtml(message.kind_label) + '</span>' +
               '<span class="bubble__name">' + escapeHtml(message.customer_name) + '</span>' +
               '<span class="bubble__service">' + escapeHtml(message.service) + ' · ' + escapeHtml(message.to) + '</span>' +
-              '<span class="risk risk--' + band.key + '">' + escapeHtml(band.label) + '</span>' +
+              riskChip +
             '</div>' +
             '<p class="bubble__body">' + escapeHtml(message.body) + '</p>' +
           '</div>' +
