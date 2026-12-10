@@ -162,7 +162,7 @@ code {
 }
 .intro p {
   margin-top: 10px;
-  max-width: 70ch;
+  max-width: 64ch;
   color: var(--text-soft);
   font-size: .92rem;
 }
