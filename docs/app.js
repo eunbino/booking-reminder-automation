@@ -221,7 +221,7 @@
       window.clearInterval(state.timer);
       state.timer = null;
     }
-    el.play.textContent = '▶ 자동 재생';
+    el.play.textContent = '자동 재생';
     el.play.setAttribute('aria-pressed', 'false');
   }
 
@@ -231,7 +231,7 @@
       return;
     }
     if (state.index >= state.maxIndex) setIndex(0);
-    el.play.textContent = '❚❚ 일시정지';
+    el.play.textContent = '일시정지';
     el.play.setAttribute('aria-pressed', 'true');
     state.timer = window.setInterval(function () {
       if (state.index >= state.maxIndex) {
