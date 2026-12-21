@@ -52,9 +52,9 @@ class Booking:
 
     def __post_init__(self) -> None:
         if self.status not in STATUSES:
-            raise BookingError(f"알 수 없는 예약 상태: {self.status!r} (가능: {', '.join(STATUSES)})")
+            raise BookingError(f"unknown booking status: {self.status!r} (allowed: {', '.join(STATUSES)})")
         if self.party < 1:
-            raise BookingError("인원은 1명 이상이어야 합니다.")
+            raise BookingError("party must be at least 1.")
 
     @property
     def is_active(self) -> bool:

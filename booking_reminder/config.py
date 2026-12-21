@@ -34,8 +34,8 @@ class ReminderConfig:
     def __post_init__(self) -> None:
         start, end = self.quiet_hours
         if not (0 <= start < end <= 24):
-            raise ValueError(f"quiet_hours 범위가 올바르지 않습니다: {self.quiet_hours}")
+            raise ValueError(f"invalid quiet_hours range: {self.quiet_hours}")
         if self.day_before_hour < start or self.day_before_hour >= end:
-            raise ValueError("day_before_hour는 quiet_hours 안에 있어야 합니다.")
+            raise ValueError("day_before_hour must fall inside quiet_hours.")
         if self.review_hour < start or self.review_hour >= end:
-            raise ValueError("review_hour는 quiet_hours 안에 있어야 합니다.")
+            raise ValueError("review_hour must fall inside quiet_hours.")

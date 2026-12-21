@@ -105,21 +105,21 @@ def parse_datetime(value: Any, field_name: str) -> datetime:
     if isinstance(value, datetime):
         return value
     if value is None or str(value).strip() == "":
-        raise BookingError(f"{field_name} 값이 비어 있습니다.")
+        raise BookingError(f"{field_name} value is empty.")
     text = str(value).strip()
     for fmt in DATETIME_FORMATS:
         try:
             return datetime.strptime(text, fmt)
         except ValueError:
             continue
-    raise BookingError(f"{field_name} 날짜 형식을 읽을 수 없습니다: {text!r} (예: 2026-12-11 18:30)")
+    raise BookingError(f"could not parse {field_name} date: {text!r} (e.g. 2026-12-11 18:30)")
 
 
 def parse_int(value: Any, field_name: str, default: int = 0) -> int:
     if value is None or str(value).strip() == "":
         return default
     if isinstance(value, bool):
-        raise BookingError(f"{field_name} 값이 올바르지 않습니다: {value!r}")
+        raise BookingError(f"invalid {field_name} value: {value!r}")
     if isinstance(value, int):
         return value
     text = str(value).strip().replace(",", "")
@@ -128,7 +128,7 @@ def parse_int(value: Any, field_name: str, default: int = 0) -> int:
     try:
         return int(float(text))
     except ValueError as exc:
-        raise BookingError(f"{field_name} 값이 숫자가 아닙니다: {value!r}") from exc
+        raise BookingError(f"{field_name} value is not a number: {value!r}") from exc
 
 
 def normalise_status(value: Any) -> str:
@@ -137,7 +137,7 @@ def normalise_status(value: Any) -> str:
     key = str(value).strip().lower()
     if key in STATUS_ALIASES:
         return STATUS_ALIASES[key]
-    raise BookingError(f"알 수 없는 예약 상태: {value!r} (가능: {', '.join(STATUSES)})")
+    raise BookingError(f"unknown booking status: {value!r} (allowed: {', '.join(STATUSES)})")
 
 
 def _pick(row: dict[str, Any], canonical: str) -> Any:
@@ -159,8 +159,8 @@ def _check_required(columns: set[str]) -> None:
             missing.append(canonical)
     if missing:
         raise SchemaError(
-            "필수 컬럼이 없습니다: " + ", ".join(missing) +
-            f" (인정되는 이름 예: {ALIASES['start_at'][3]} / start_at)"
+            "missing required column(s): " + ", ".join(missing) +
+            f" (accepted name example: {ALIASES['start_at'][3]} / start_at)"
         )
 
 
@@ -168,13 +168,13 @@ def build_booking(row: dict[str, Any], line: int) -> Booking:
     try:
         booking_id = str(_pick(row, "booking_id") or "").strip()
         if not booking_id:
-            raise BookingError("예약번호가 비어 있습니다.")
+            raise BookingError("booking id is empty.")
         name = str(_pick(row, "customer_name") or "").strip()
         if not name:
-            raise BookingError("고객명이 비어 있습니다.")
+            raise BookingError("customer name is empty.")
         phone = str(_pick(row, "phone") or "").strip()
         if len("".join(ch for ch in phone if ch.isdigit())) < 8:
-            raise BookingError(f"연락처가 올바르지 않습니다: {phone!r}")
+            raise BookingError(f"invalid phone number: {phone!r}")
         service = str(_pick(row, "service") or "").strip() or "예약"
         start_at = parse_datetime(_pick(row, "start_at"), "시작시각")
         created_raw = _pick(row, "created_at")
@@ -203,7 +203,7 @@ def load_csv(path: Path) -> LoadResult:
     with path.open("r", encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
         if reader.fieldnames is None:
-            raise SchemaError("CSV 파일에 헤더 행이 없습니다.")
+            raise SchemaError("CSV file has no header row.")
         _check_required({name.strip().lower() for name in reader.fieldnames})
         for offset, row in enumerate(reader, start=2):  # line 1 is the header
             if all((value or "").strip() == "" for value in row.values() if isinstance(value, str)):
@@ -221,7 +221,7 @@ def load_json(path: Path) -> LoadResult:
     try:
         payload = json.loads(path.read_text(encoding="utf-8-sig"))
     except json.JSONDecodeError as exc:
-        raise SchemaError(f"JSON 파싱 실패: {exc}") from exc
+        raise SchemaError(f"JSON parse failed: {exc}") from exc
 
     if isinstance(payload, dict):
         rows = payload.get("bookings")
@@ -231,7 +231,7 @@ def load_json(path: Path) -> LoadResult:
     else:
         rows = payload
     if not isinstance(rows, list):
-        raise SchemaError("JSON은 예약 객체의 배열이거나 {\"bookings\": [...]} 형태여야 합니다.")
+        raise SchemaError("JSON must be an array of booking objects or {\"bookings\": [...]}.")
     if rows:
         _check_required(_present_columns(rows[0]))
 
@@ -255,13 +255,13 @@ def load_bookings(path: str | Path) -> LoadResult:
     """Load bookings from a .csv or .json file, collecting per-row errors."""
     path = Path(path)
     if not path.exists():
-        raise SchemaError(f"파일을 찾을 수 없습니다: {path}")
+        raise SchemaError(f"file not found: {path}")
     suffix = path.suffix.lower()
     if suffix == ".csv":
         return load_csv(path)
     if suffix in (".json", ".jsonl"):
         return load_json(path)
-    raise SchemaError(f"지원하지 않는 형식입니다: {suffix} (.csv 또는 .json)")
+    raise SchemaError(f"unsupported format: {suffix} (.csv or .json)")
 
 
 def to_rows(bookings: Iterable[Booking]) -> list[dict[str, Any]]:

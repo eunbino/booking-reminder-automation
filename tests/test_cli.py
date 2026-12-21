@@ -106,7 +106,7 @@ def test_export_dashboard(tmp_path):
 def test_missing_file_exits_with_code_2(tmp_path):
     result = run_cli("plan", "--data", str(tmp_path / "missing.csv"), "--state", str(tmp_path / "s.jsonl"))
     assert result.returncode == 2
-    assert "찾을 수 없습니다" in result.stderr
+    assert "not found" in result.stderr
 
 
 def test_broken_csv_reports_warning_and_continues(tmp_path):
@@ -120,7 +120,7 @@ def test_broken_csv_reports_warning_and_continues(tmp_path):
     result = run_cli("plan", "--data", str(bad), "--now", "2026-12-10 18:00",
                      "--state", str(tmp_path / "state.jsonl"), "--json")
     assert result.returncode == 0
-    assert "경고" in result.stderr
+    assert "warning" in result.stderr
     payload = json.loads(result.stdout)
     assert payload["bookings"] == 1
     assert payload["errors"] == 1

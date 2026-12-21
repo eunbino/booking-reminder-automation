@@ -66,16 +66,16 @@ def test_load_reports_row_errors_with_line_numbers(tmp_path):
     assert len(result.errors) == 2
     assert isinstance(result.errors[0], RowError)
     assert result.errors[0].line == 3
-    assert "날짜" in result.errors[0].message
+    assert "date" in result.errors[0].message
     assert result.errors[1].line == 4
-    assert "고객명" in result.errors[1].message
+    assert "customer name" in result.errors[1].message
 
 
 def test_missing_required_column_raises(tmp_path):
     path = write(tmp_path, "bad.csv", "예약번호,고객명\nA-1,홍길동\n")
     with pytest.raises(SchemaError) as excinfo:
         load_bookings(path)
-    assert "필수 컬럼" in str(excinfo.value)
+    assert "missing required column" in str(excinfo.value)
 
 
 def test_blank_lines_are_skipped(tmp_path):
@@ -112,7 +112,7 @@ def test_unknown_status_is_reported(tmp_path):
     )
     result = load_bookings(path)
     assert not result.bookings
-    assert "상태" in result.errors[0].message
+    assert "status" in result.errors[0].message
 
 
 def test_unsupported_extension(tmp_path):

@@ -71,10 +71,10 @@ def render(kind: str, booking: Booking, config: ReminderConfig) -> str:
     try:
         template = TEMPLATES[kind]
     except KeyError as exc:
-        raise BookingError(f"알 수 없는 메시지 종류: {kind!r}") from exc
+        raise BookingError(f"unknown message kind: {kind!r}") from exc
     body = " ".join(template.format(**building_context(booking, config)).split())
     if sms_byte_length(body) > LMS_LIMIT:
-        raise MessageTooLong(f"메시지가 LMS 최대 길이({LMS_LIMIT}자)를 넘습니다: {kind}")
+        raise MessageTooLong(f"message exceeds the LMS limit ({LMS_LIMIT} chars): {kind}")
     return body
 
 

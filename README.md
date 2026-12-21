@@ -34,7 +34,7 @@ python3 -m http.server 8000        # → http://localhost:8000/docs/
 
 After `pip install .` the `booking-reminder` command works the same way.
 
-`plan` output (Korean CLI text):
+`plan` output (Korean message labels):
 
 ```
 살롱 봄 · 2026-12-10 20:06 기준

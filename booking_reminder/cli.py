@@ -42,7 +42,7 @@ def parse_quiet_hours(value: str) -> tuple[int, int]:
     try:
         start, end = (int(part) for part in value.split("-", 1))
     except ValueError as exc:
-        raise argparse.ArgumentTypeError("--quiet-hours 는 '9-20' 형식이어야 합니다.") from exc
+        raise argparse.ArgumentTypeError("--quiet-hours must look like '9-20'.") from exc
     return start, end
 
 
@@ -103,7 +103,7 @@ def load_or_exit(args: argparse.Namespace) -> loader_mod.LoadResult:
         print(f"[오류] {exc}", file=sys.stderr)
         raise SystemExit(2)
     if result.errors:
-        print(f"[경고] {len(result.errors)}개 행을 건너뛰었습니다.", file=sys.stderr)
+        print(f"[warning] skipped {len(result.errors)} row(s).", file=sys.stderr)
         for error in result.errors[:5]:
             print(f"  - {error}", file=sys.stderr)
         if len(result.errors) > 5:
@@ -260,38 +260,38 @@ def _risk_of(booking: Booking, now: datetime) -> int:
 # ---------------------------------------------------------------- argparse
 def build_parser() -> argparse.ArgumentParser:
     common = argparse.ArgumentParser(add_help=False)
-    common.add_argument("--data", default=str(DEFAULT_DATA), help="예약 CSV/JSON 경로")
+    common.add_argument("--data", default=str(DEFAULT_DATA), help="path to the bookings CSV/JSON file")
     common.add_argument("--now", type=parse_now, default=datetime.now().replace(second=0, microsecond=0),
-                        help="기준 시각 (예: '2026-12-11 09:00', 기본: 지금)")
-    common.add_argument("--state", default=str(DEFAULT_STATE), help="발송 로그(JSONL) 경로")
-    common.add_argument("--place", default="살롱 봄", help="매장 이름 (메시지 서명)")
-    common.add_argument("--review-url", default=ReminderConfig.review_url, help="리뷰 요청 링크")
+                        help="reference time (e.g. '2026-12-11 09:00'; default: now)")
+    common.add_argument("--state", default=str(DEFAULT_STATE), help="sent-log (JSONL) path")
+    common.add_argument("--place", default="살롱 봄", help="shop name (message signature)")
+    common.add_argument("--review-url", default=ReminderConfig.review_url, help="review request URL")
     common.add_argument("--quiet-hours", type=parse_quiet_hours, default=ReminderConfig.quiet_hours,
-                        help="발송 가능 시간대 (기본 9-20)")
+                        help="sending window (default 9-20)")
     common.add_argument("--day-before-hour", type=int, default=ReminderConfig.day_before_hour,
-                        help="전날 리마인드 발송 시각 (기본 18)")
+                        help="day-before reminder hour (default 18)")
 
-    parser = argparse.ArgumentParser(prog="booking_reminder", description="소상공인 예약 확인·노쇼 리마인드 자동화 (데모)")
+    parser = argparse.ArgumentParser(prog="booking_reminder", description="Booking reminder and no-show follow-up scheduler for small shops (demo)")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_plan = sub.add_parser("plan", parents=[common], help="지금 발송할 메시지 미리보기")
-    p_plan.add_argument("--json", action="store_true", help="JSON으로 출력")
-    p_plan.add_argument("--body", action="store_true", help="메시지 본문도 출력")
+    p_plan = sub.add_parser("plan", parents=[common], help="preview messages due now")
+    p_plan.add_argument("--json", action="store_true", help="print JSON")
+    p_plan.add_argument("--body", action="store_true", help="also print the message body")
     p_plan.set_defaults(func=cmd_plan)
 
-    p_run = sub.add_parser("run", parents=[common], help="발송 대상 계산 후 outbox에 적재")
-    p_run.add_argument("--commit", action="store_true", help="실제로 outbox와 발송 로그에 기록")
-    p_run.add_argument("--outbox", default=str(DEFAULT_OUTBOX), help="발송 큐(JSONL) 경로")
+    p_run = sub.add_parser("run", parents=[common], help="compute due messages and enqueue them in the outbox")
+    p_run.add_argument("--commit", action="store_true", help="actually write to the outbox and sent log")
+    p_run.add_argument("--outbox", default=str(DEFAULT_OUTBOX), help="outbox (JSONL) path")
     p_run.set_defaults(func=cmd_run)
 
-    p_report = sub.add_parser("report", parents=[common], help="Markdown 리포트 출력")
-    p_report.add_argument("--out", help="리포트를 저장할 경로")
+    p_report = sub.add_parser("report", parents=[common], help="print a Markdown report")
+    p_report.add_argument("--out", help="path to save the report")
     p_report.set_defaults(func=cmd_report)
 
-    p_export = sub.add_parser("export-dashboard", parents=[common], help="정적 대시보드용 JSON 생성")
-    p_export.add_argument("--out", default=str(REPO_ROOT / "docs" / "sample_plan.json"), help="출력 JSON 경로")
-    p_export.add_argument("--window-start", type=parse_now, help="대시보드 기간 시작 (기본: 오늘 00:00)")
-    p_export.add_argument("--window-days", type=int, default=7, help="대시보드 기간 (일)")
+    p_export = sub.add_parser("export-dashboard", parents=[common], help="export JSON for the static dashboard")
+    p_export.add_argument("--out", default=str(REPO_ROOT / "docs" / "sample_plan.json"), help="output JSON path")
+    p_export.add_argument("--window-start", type=parse_now, help="dashboard window start (default: today 00:00)")
+    p_export.add_argument("--window-days", type=int, default=7, help="dashboard window length in days")
     p_export.set_defaults(func=cmd_export_dashboard)
 
     return parser
