@@ -1,6 +1,5 @@
 # booking-reminder-automation
 
-[Korean](README.ko.md)
 
 A Python toolkit for small appointment businesses (salons, clinics,
 restaurants) that want fewer no-shows. It reads a booking list (CSV/JSON),
