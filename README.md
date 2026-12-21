@@ -1,26 +1,16 @@
 # booking-reminder-automation
 
-미용실·병원·식당 같은 소상공인 매장의 예약 노쇼를 줄이기 위한 Python 자동화입니다.
-예약 목록(CSV/JSON)을 읽어 전날 리마인드, 당일 리마인드, 노쇼 안내, 리뷰 요청 문자를
-언제 누구에게 보낼지 계산하고, 문자 발송 큐(outbox)에 쌓아 둡니다.
+[English](README.en.md)
 
-## 동작
-
-- Python 3.9 이상 표준 라이브러리만 사용합니다. 유료 API 키나 DB가 필요 없습니다.
-- 시간당 cron으로 계속 실행해도 같은 문자는 한 번만 나갑니다.
-- 계산 결과를 브라우저에서 시간을 움직이며 확인하는 정적 대시보드가 포함되어 있습니다.
-
-> 데모 데이터입니다. 매장(살롱 봄)·고객·연락처는 모두 가상이며, 실제 문자는 발송하지 않습니다.
-> 아래 대시보드는 데모 JSON을 읽어 화면만 보여 줍니다.
-
-## 미리보기
+미용실·병원·식당 같은 소상공인 매장의 예약 노쇼를 줄이기 위한 Python 자동화입니다. 예약 목록(CSV/JSON)을 읽어 확정 안내, 전날·당일 리마인드, 노쇼 안내, 리뷰 요청 문자를 언제 누구에게 보낼지 계산해 발송 큐(outbox)에 쌓아 둡니다. 문자 발송 자체는 하지 않습니다.
 
 ![예약 리마인드 콘솔 데모](docs/preview.jpg)
 
-- 대시보드: https://eunbino.github.io/booking-reminder-automation/
-- 저장소: https://github.com/eunbino/booking-reminder-automation
+정적 대시보드: <https://eunbino.github.io/booking-reminder-automation/>
 
-## 실행
+> 데모 데이터입니다. 매장(살롱 봄)·고객·연락처는 모두 가상이며 실제 문자는 발송하지 않습니다. 대시보드는 데모 JSON을 읽어 화면만 보여 줍니다.
+
+## 이렇게 씁니다
 
 ```bash
 git clone https://github.com/eunbino/booking-reminder-automation.git
@@ -38,7 +28,9 @@ python3 -m booking_reminder export-dashboard --now "2026-12-10 20:06" \
 python3 -m http.server 8000        # → http://localhost:8000/docs/
 ```
 
-`plan` 실행 결과 예시:
+`pip install .` 후에는 `booking-reminder plan ...`처럼 바로 실행할 수 있습니다.
+
+`plan` 출력 예시:
 
 ```
 살롱 봄 · 2026-12-10 20:06 기준
@@ -63,8 +55,7 @@ python3 -m http.server 8000        # → http://localhost:8000/docs/
 | 노쇼 안내 | 예약 시각 3시간 후 | 관계를 끊지 않고 재예약을 유도 |
 | 리뷰 요청 | 방문 다음 날 11:00 | 리뷰 수집, 재방문 유도 |
 
-발송 가능 시간(기본 09:00–20:00)을 벗어나는 시각은 다음 가능한 시각으로 밀어서 보냅니다.
-예를 들어 20:00에 계산된 노쇼 안내는 다음 날 09:00으로 이동합니다.
+발송 가능 시간(기본 09:00–20:00)을 벗어나는 시각은 다음 가능한 시각으로 밀어서 보냅니다. 예를 들어 20:00에 계산된 노쇼 안내는 다음 날 09:00으로 이동합니다.
 
 ## 중복 발송 방지와 안전장치
 
@@ -90,13 +81,11 @@ python3 -m http.server 8000        # → http://localhost:8000/docs/
 | 예약일까지 14일 이상 / 7일 이상 / 3일 이상 | +15 / +10 / +5 |
 | 온라인 채널(네이버·카카오·인스타) 미확정 | +5 |
 
-`50점 이상 = 높음`, `25점 이상 = 보통`. 규칙은 `booking_reminder/risk.py` 한 파일에 있어
-매장 사정에 맞게 숫자만 바꿀 수 있습니다.
+`50점 이상 = 높음`, `25점 이상 = 보통`. 규칙은 `booking_reminder/risk.py` 한 파일에 있어 매장 사정에 맞게 숫자만 바꿀 수 있습니다.
 
 ## 예약 데이터 형식
 
-CSV(권장) 또는 JSON. 한글·영문 헤더를 모두 인정하고, 날짜는 `2026-12-11 18:30`,
-`2026-12-11T18:30`, `2026.12.11 18:30` 등을 읽습니다.
+CSV(권장) 또는 JSON. 한글·영문 헤더를 모두 인정하고, 날짜는 `2026-12-11 18:30`, `2026-12-11T18:30`, `2026.12.11 18:30` 등을 읽습니다.
 
 ```csv
 예약번호,고객명,연락처,서비스,시작시각,인원,상태,메모,유입경로,과거노쇼,방문이력,접수일시
@@ -118,8 +107,7 @@ B-1012,강예린,010-3456-8765,커트+클리닉,2026-12-11 10:00,1,확정,손상
 | `방문이력` / `prior_visits` | | 0이면 첫 방문 |
 | `접수일시` / `created_at` | | 미확정 예약의 확정 안내 시각 계산 |
 
-깨진 행은 줄 번호와 이유를 알려 주고 건너뜁니다. 필수 컬럼이 없으면 파일 전체를 거부합니다.
-같은 예약번호가 두 번 나오면 같은 메시지는 한 번만 계획됩니다.
+깨진 행은 줄 번호와 이유를 알려 주고 건너뜁니다. 필수 컬럼이 없으면 파일 전체를 거부합니다. 같은 예약번호가 두 번 나오면 같은 메시지는 한 번만 계획됩니다.
 
 ## CLI
 
@@ -130,13 +118,11 @@ B-1012,강예린,010-3456-8765,커트+클리닉,2026-12-11 10:00,1,확정,손상
 | `report` | Markdown 리포트 (`--out report.md`) |
 | `export-dashboard` | 정적 대시보드용 JSON 생성 (`--window-start`, `--window-days`) |
 
-공통 옵션: `--data`, `--now`, `--state`, `--place`, `--review-url`, `--quiet-hours 9-20`,
-`--day-before-hour 18`.
+공통 옵션: `--data`, `--now`, `--state`, `--place`, `--review-url`, `--quiet-hours 9-20`, `--day-before-hour 18`.
 
 ### 실제 문자 발송에 연결하기
 
-이 프로젝트는 발송 자체는 하지 않고, 문자 게이트웨이가 읽을 큐만 만듭니다.
-(알리고·네이버 클라우드 SENS·Twilio 등 어떤 문자 서비스든 같은 구조로 붙일 수 있습니다.)
+이 프로젝트는 발송 자체는 하지 않고, 문자 게이트웨이가 읽을 큐만 만듭니다. (알리고·네이버 클라우드 SENS·Twilio 등 어떤 문자 서비스든 같은 구조로 붙일 수 있습니다.)
 
 ```bash
 # 매시간 정각에 실행: 지금 보낼 문자를 큐에 적재
@@ -153,7 +139,7 @@ for line in Path("outbox/messages.jsonl").read_text(encoding="utf-8").splitlines
     send_sms(to=message["to"], text=message["body"])   # ← 사용하는 문자 서비스의 함수
 ```
 
-## 구조
+## 코드 구조
 
 ```
 booking-reminder-automation/
@@ -168,45 +154,25 @@ booking-reminder-automation/
 │   └── cli.py         # argparse CLI
 ├── data/sample_bookings.csv   # 31건 데모 예약 (2026-12-08 ~ 12-18)
 ├── docs/                      # 정적 대시보드 (GitHub Pages)
-├── tests/                     # pytest 62개
-└── pyproject.toml
+└── tests/                     # pytest 62개
 ```
 
 ## 테스트
 
 ```bash
 python3 -m pip install -r requirements-dev.txt
-python3 -m pytest
+python3 -m pytest     # 62 passed
 ```
 
-```
-62 passed
-```
+테스트가 확인하는 것: 날짜 형식·한글 헤더·깨진 행 처리, 문자 템플릿과 SMS/LMS 경계값, 전날/당일/노쇼/리뷰 발송 시각과 조용한 시간 이동, 6시간 유예 창, 중복 제거와 멱등성, 위험도 규칙, CLI 종료 코드(정상 0 / 파일 없음 2)와 실제 outbox 파일 생성까지.
 
-테스트가 확인하는 것: 날짜 형식·한글 헤더·깨진 행 처리, 문자 템플릿과 SMS/LMS 경계값,
-전날/당일/노쇼/리뷰 발송 시각과 조용한 시간 이동, 6시간 유예 창, 중복 제거와 멱등성,
-위험도 규칙, CLI 종료 코드(정상 0 / 파일 없음 2)와 실제 outbox 파일 생성까지.
+GitHub Actions(`.github/workflows/ci.yml`)에서 Python 3.10–3.13으로 같은 테스트를 실행합니다.
 
-## 제한사항
+## 하지 않는 것
 
 - 결제·예약금, 취소 정책 자동화는 포함하지 않습니다.
 - 문자 발송·수신 회신 처리는 게이트웨이 연동이 필요합니다(위 예시 참고).
 - 데이터는 파일(CSV/JSON) 기반입니다. 예약 수가 많아지면 SQLite/PostgreSQL로 바꾸는 것이 좋습니다.
-- 시각은 매장 현지 시각(naive datetime)으로 다룹니다. 한국은 서머타임이 없어 안전하지만,
-  해외 지점이 생기면 `zoneinfo`로 확장해야 합니다.
+- 시각은 매장 현지 시각(naive datetime)으로 다룹니다. 한국은 서머타임이 없어 안전하지만, 해외 지점이 생기면 `zoneinfo`로 확장해야 합니다.
 
-## 라이선스
-
-MIT © eunbino
-
----
-
-### English summary
-
-A dependency-free Python toolkit that turns a booking list (CSV/JSON) into a schedule of
-customer text messages: confirmation prompts for unconfirmed bookings, day-before and
-same-day reminders, no-show follow-ups and review requests. It respects quiet hours,
-deduplicates through an idempotency log, supports dry runs, and scores no-show risk with
-transparent rules. A static dashboard reads the exported JSON to replay the schedule hour by
-hour. 62 pytest tests cover parsing, timing, messaging limits, idempotency and the CLI.
-Data, customers and business are fictional demo content.
+MIT License · [이슈](https://github.com/eunbino/booking-reminder-automation/issues) · 문의 bidscope.kr@gmail.com
